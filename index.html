@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Half-Blood Connection</title>
+  <meta name="claude:search" content="Công cụ bốc ngẫu nhiên câu hỏi kết nối giữa các nhân vật nhập vai, song ngữ Việt và Anh. Người dùng nhập tên, chọn chủ đề, địa điểm và hoàn cảnh rồi nhận một thẻ câu hỏi. Giao diện banner xanh đậm, thẻ màu giấy ngà, có tab xem toàn bộ thư viện câu hỏi và tab viết thư, thiệp bằng nét chữ viết tay để gửi cho nhau." />
+  <meta name="description" content="Bốc câu hỏi kết nối cho nhân vật Daggerheart trong bối cảnh Percy Jackson." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%2310273f%27/%3E%3Cpath d=%27M18 46h28M20 42h24M22 22h20l-10-8zM24 24v16M32 24v16M40 24v16%27 stroke=%27%23c9973f%27 stroke-width=%273.5%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Dancing+Script:wght@500;700&family=Patrick+Hand&family=Mali:wght@400;500&family=Charm:wght@400;700&family=Pacifico&family=Allura&family=Sriracha&family=Playpen+Sans:wght@400;600&family=Oooh+Baby&family=Mynerve&family=Bad+Script&family=Square+Peg&family=Pangolin&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/letter.css" />
+</head>
+<body>
+  <header class="banner" id="banner">
+    <div class="banner-inner">
+      <h1 id="site-title">Half-Blood Connection</h1>
+      <p id="site-subtitle"></p>
+    </div>
+  </header>
+
+  <div class="topbar">
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-tab="generator" role="tab" aria-selected="true" data-i18n="tab_generator">Bốc câu hỏi</button>
+    <button class="tab" data-tab="letter" role="tab" aria-selected="false" data-i18n="tab_letter">Viết thư</button>
+    <button class="tab" data-tab="library" role="tab" aria-selected="false" data-i18n="tab_library">Tất cả câu hỏi</button>
+  </nav>
+    <div class="lang-switch" role="group" aria-label="Ngôn ngữ câu hỏi">
+      <button type="button" data-lang="vi">Tiếng Việt</button>
+      <button type="button" data-lang="en">English</button>
+      <button type="button" data-lang="both">Song ngữ</button>
+    </div>
+  </div>
+
+  <main>
+    <p id="load-error" class="error" hidden></p>
+
+    <!-- ===== TAB: BỐC CÂU HỎI ===== -->
+    <section id="tab-generator" class="tab-panel">
+      <div class="layout">
+        <form id="setup" class="panel" autocomplete="off">
+          <div class="row-2">
+            <label><span data-i18n="asker">Người hỏi</span>
+              <input id="asker" type="text" placeholder="vd. Annie" data-i18n-ph="ph_annie" maxlength="40" />
+            </label>
+            <label><span data-i18n="target">Người được hỏi</span>
+              <input id="target" type="text" placeholder="vd. Leo" data-i18n-ph="ph_leo" maxlength="40" />
+            </label>
+          </div>
+
+          <fieldset>
+            <legend><span data-i18n="topics">Chủ đề</span> <span class="hint" data-i18n="topics_hint">(không chọn = tất cả)</span></legend>
+            <div id="category-chips" class="chips"></div>
+          </fieldset>
+
+          <div class="row-2">
+            <label><span data-i18n="location">Địa điểm</span>
+              <select id="location"></select>
+            </label>
+            <label><span data-i18n="situation">Hoàn cảnh</span>
+              <select id="situation"></select>
+            </label>
+          </div>
+
+          <label><span data-i18n="class">Class của người được hỏi</span>
+            <select id="class-filter"></select>
+          </label>
+
+          <button type="submit" class="primary" data-i18n="draw">Bốc câu hỏi</button>
+        </form>
+
+        <div class="result-col">
+
+          <article id="result" class="card is-empty" aria-live="polite">
+            <p class="empty-text" data-i18n-html="empty">Chọn vài thiết lập rồi bấm <strong>Bốc câu hỏi</strong>.</p>
+          </article>
+
+          <div id="result-actions" class="actions" hidden>
+            <button type="button" id="reroll-question" data-i18n="reroll_q">Đổi câu khác, giữ bối cảnh</button>
+            <button type="button" id="reroll-all" data-i18n="reroll_all">Bốc lại tất cả</button>
+            <button type="button" id="copy" data-i18n="copy">Sao chép</button>
+            <button type="button" id="copy-link" data-i18n="copy_link">Chép link câu hỏi</button>
+            <button type="button" id="to-letter" class="accent-outline" data-i18n="to_letter">Viết thành thư ✎</button>
+          </div>
+
+          <section id="history-box" hidden>
+            <h2 data-i18n="recent">Vừa bốc</h2>
+            <ol id="history"></ol>
+          </section>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== TAB: VIẾT THƯ ===== -->
+    <section id="tab-letter" class="tab-panel" hidden>
+      <div class="layout letter-layout">
+        <form id="letter-form" class="panel" autocomplete="off">
+          <div class="seg" role="group" aria-label="Kiểu">
+            <button type="button" data-kind="letter" aria-pressed="true" data-i18n="kind_letter">Thư</button>
+            <button type="button" data-kind="card" aria-pressed="false" data-i18n="kind_card">Thiệp</button>
+          </div>
+          <label><span data-i18n="l_mode">Bạn viết với vai</span>
+            <select id="l-mode">
+              <option value="ask" data-i18n="mode_ask">Người hỏi: gửi câu hỏi</option>
+              <option value="answer" data-i18n="mode_answer">Người trả lời: viết câu trả lời</option>
+            </select>
+          </label>
+          <div class="row-2">
+            <label><span data-i18n="l_to">Gửi</span>
+              <input id="l-to" type="text" placeholder="vd. Leo" data-i18n-ph="ph_leo" maxlength="40" />
+            </label>
+            <label><span data-i18n="l_from">Từ</span>
+              <input id="l-from" type="text" placeholder="vd. Annie" data-i18n-ph="ph_annie" maxlength="40" />
+            </label>
+          </div>
+          <label><span data-i18n="l_question">Câu hỏi</span>
+            <textarea id="l-question" rows="3" maxlength="400" placeholder="Bốc một câu ở tab Bốc câu hỏi, hoặc tự viết" data-i18n-ph="ph_question"></textarea>
+          </label>
+          <label id="l-body-wrap" hidden><span data-i18n="r_body">Câu trả lời của bạn</span>
+            <textarea id="l-body" rows="6" maxlength="1500" placeholder="Viết câu trả lời…" data-i18n-ph="ph_answer"></textarea>
+          </label>
+          <label><span><span data-i18n="l_place">Viết tại</span> <span class="hint" data-i18n="optional">(không bắt buộc)</span></span>
+            <input id="l-place" type="text" maxlength="80" placeholder="vd. Bên đống lửa trại" data-i18n-ph="ph_place" />
+          </label>
+          <div class="row-2">
+            <label><span data-i18n="l_font">Nét chữ</span>
+              <select id="l-font"></select>
+            </label>
+            <label><span data-i18n="l_paper">Giấy</span>
+              <select id="l-paper"></select>
+            </label>
+          </div>
+        </form>
+
+        <div class="result-col">
+          <div class="letter-stage">
+            <article id="letter-paper" class="paper"></article>
+          </div>
+          <div class="actions">
+            <button type="button" id="l-share" data-i18n="l_share">Sao chép link gửi thư</button>
+            <button type="button" id="l-png" data-i18n="l_png">Tải ảnh PNG</button>
+            <button type="button" id="l-copytext" data-i18n="l_copytext">Sao chép chữ</button>
+          </div>
+          <p id="l-status" class="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CHẾ ĐỘ ĐỌC THƯ (khi mở link được gửi) ===== -->
+    <section id="tab-read" class="tab-panel read-view" hidden>
+      <div class="letter-stage"><article id="read-paper" class="paper"></article></div>
+      <div class="actions center">
+        <button type="button" id="read-reply" class="primary" data-i18n="read_reply">Viết câu trả lời</button>
+        <button type="button" id="read-home" data-i18n="read_home">Bốc câu hỏi của riêng mình</button>
+      </div>
+    </section>
+
+    <!-- ===== TRANG VIẾT CÂU TRẢ LỜI (người nhận bấm "Viết câu trả lời") ===== -->
+    <section id="tab-reply" class="tab-panel" hidden>
+      <div class="layout letter-layout">
+        <form id="reply-form" class="panel" autocomplete="off">
+          <p class="reply-intro" data-i18n="reply_intro">Viết câu trả lời cho câu hỏi bạn nhận được.</p>
+          <label><span data-i18n="l_question">Câu hỏi</span>
+            <textarea id="r-question" rows="3" maxlength="400"></textarea>
+          </label>
+          <label><span data-i18n="r_body">Câu trả lời của bạn</span>
+            <textarea id="r-body" rows="8" maxlength="1500" placeholder="Viết câu trả lời…" data-i18n-ph="ph_answer"></textarea>
+          </label>
+          <div class="row-2">
+            <label><span data-i18n="l_to">Gửi</span>
+              <input id="r-to" type="text" maxlength="40" />
+            </label>
+            <label><span data-i18n="l_from">Từ</span>
+              <input id="r-from" type="text" maxlength="40" />
+            </label>
+          </div>
+          <div class="row-2">
+            <label><span data-i18n="l_font">Nét chữ</span>
+              <select id="r-font"></select>
+            </label>
+            <label><span data-i18n="l_paper">Giấy</span>
+              <select id="r-paper"></select>
+            </label>
+          </div>
+        </form>
+
+        <div class="result-col">
+          <div class="letter-stage">
+            <article id="reply-paper" class="paper"></article>
+          </div>
+          <div class="actions">
+            <button type="button" id="r-share" class="primary" data-i18n="r_share">Sao chép link gửi câu trả lời</button>
+            <button type="button" id="r-png" data-i18n="l_png">Tải ảnh PNG</button>
+            <button type="button" id="r-copytext" data-i18n="l_copytext">Sao chép chữ</button>
+            <button type="button" id="r-back" data-i18n="r_back">Xem lại thư gốc</button>
+          </div>
+          <p id="r-status" class="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TAB: TẤT CẢ CÂU HỎI ===== -->
+    <section id="tab-library" class="tab-panel" hidden>
+      <div class="panel library-filters">
+        <input id="lib-search" type="search" placeholder="Tìm trong câu hỏi…" data-i18n-ph="ph_search" />
+        <select id="lib-category"></select>
+        <span id="lib-count" class="hint"></span>
+      </div>
+      <ul id="lib-list" class="lib-list"></ul>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/letter.js"></script>
+</body>
+</html>

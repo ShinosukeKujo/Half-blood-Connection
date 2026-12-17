@@ -1,0 +1,236 @@
+[hidden] { display: none !important; }
+/* ---------- Tab Viết thư ---------- */
+textarea {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  padding: 10px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  width: 100%;
+  resize: vertical;
+}
+textarea:hover { border-color: var(--accent); }
+textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; align-self: flex-start; }
+.seg button { border: 0; background: #fff; padding: 8px 18px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: #1b3f63; color: #fff; }
+
+.accent-outline { border-color: var(--accent) !important; color: #f3d9a4 !important; }
+
+.letter-stage { display: flex; justify-content: center; padding: 8px 0; }
+.status { min-height: 1.4em; color: var(--on-dark-muted); font-size: 0.9rem; margin: 10px 0 0; }
+.actions.center { justify-content: center; }
+.read-view { max-width: 760px; margin: 0 auto; }
+
+/* ---------- Tờ giấy ---------- */
+.paper {
+  --hand: "Dancing Script", cursive;
+  --hand-scale: 1.35;
+  --ink: #3a2a14;
+  --ink-soft: #6d5532;
+  --seal: #8e1f1f;
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  border-radius: 6px;
+  color: var(--ink);
+  box-shadow: 0 18px 50px rgba(3, 12, 26, 0.55);
+  overflow: hidden;
+}
+.paper-inner { padding: clamp(28px, 6vw, 56px) clamp(24px, 6vw, 60px) clamp(40px, 7vw, 70px); }
+.paper p, .paper blockquote { margin: 0; }
+
+.l-place { font-family: var(--font-body); font-size: 0.8rem; font-style: italic; color: var(--ink-soft); text-align: right; margin-bottom: 18px !important; }
+.l-greet, .l-body, .l-sign { font-family: var(--hand); font-size: calc(1.05rem * var(--hand-scale)); line-height: 1.6; overflow-wrap: anywhere; }
+.l-body { font-size: calc(1.05rem * var(--hand-scale) * var(--fit, 1)); }
+.l-greet { margin-bottom: 14px !important; }
+.l-q {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: calc(clamp(1.15rem, 2.6vw, 1.4rem) * var(--hand-scale) * var(--fit, 1));
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  margin: 0 0 18px !important;
+  opacity: 0.92;
+}
+.l-body { white-space: normal; overflow-wrap: anywhere; }
+.l-sign { margin-top: 22px; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+.l-sign-name { font-size: 1.25em; }
+
+.seal {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: rgba(255, 235, 220, 0.85);
+  background: radial-gradient(circle at 35% 30%, #c44a3c, var(--seal) 60%, #5a1010);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 0 0 4px rgba(0, 0, 0, 0.12);
+  transform: rotate(-12deg);
+}
+.kind-letter .l-sign { padding-right: 80px; }
+@media (max-width: 480px) { .seal { width: 42px; height: 42px; font-size: 1.2rem; right: 14px; bottom: 12px; } .kind-letter .l-sign { padding-right: 50px; } }
+
+/* Thiệp: khổ ngang, chữ giữa, viền hoa văn */
+.paper.kind-card { max-width: 560px; aspect-ratio: 7 / 5; display: flex; }
+.kind-card .paper-inner {
+  flex: 1;
+  margin: 14px;
+  padding: 26px 30px;
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: -8px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  opacity: 0.98;
+}
+.kind-card .l-greet, .kind-card .l-sign { font-size: calc(1.05rem * var(--hand-scale) * max(var(--fit, 1), 0.7)); }
+.kind-card .l-place { text-align: center; margin-bottom: 10px !important; }
+.kind-card .l-sign { align-items: center; text-align: center; margin-top: 14px; padding: 0; }
+.kind-card .seal { width: 40px; height: 40px; font-size: 1.15rem; right: 26px; bottom: 26px; }
+
+/* Các loại giấy */
+.paper-parchment {
+  background:
+    radial-gradient(ellipse at 20% 15%, rgba(255, 250, 235, 0.7), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(160, 110, 50, 0.25), transparent 60%),
+    radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(120, 80, 30, 0.28)),
+    #efdcb4;
+}
+.paper-marble {
+  --ink: #1d2733; --ink-soft: #5d6877; --seal: #1b3f63;
+  background:
+    linear-gradient(115deg, transparent 40%, rgba(150, 160, 175, 0.18) 41%, transparent 43%),
+    linear-gradient(160deg, transparent 62%, rgba(150, 160, 175, 0.14) 63%, transparent 65%),
+    #fbf8f0;
+}
+.paper-marble .seal { background: radial-gradient(circle at 35% 30%, #3d6d9b, #1b3f63 60%, #0d2238); }
+.paper-night {
+  --ink: #f3e3bf; --ink-soft: #c9b48a; --seal: #c9973f;
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 72% 12%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 40% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 88% 60%, #fff, transparent),
+    radial-gradient(1px 1px at 25% 88%, #fff, transparent),
+    radial-gradient(ellipse at 50% 120%, rgba(201, 151, 63, 0.25), transparent 60%),
+    #0f2440;
+}
+.paper-night .seal { background: radial-gradient(circle at 35% 30%, #f0cd85, #c9973f 60%, #7a5a1e); color: #2a1d06; }
+.paper-rose {
+  --ink: #5a2a33; --ink-soft: #8d5a63; --seal: #9b3348;
+  background:
+    radial-gradient(ellipse at 80% 10%, rgba(255, 255, 255, 0.7), transparent 50%),
+    #f6dfdb;
+}
+.paper-kraft {
+  --ink: #2b1d10; --ink-soft: #5a4128; --seal: #7a1f1f;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(60, 35, 10, 0.10) 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 60%, rgba(255, 240, 210, 0.12) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(70, 40, 15, 0.30)),
+    #b98f5f;
+  background-size: 7px 7px, 11px 11px, 100% 100%, auto;
+}
+.paper-papyrus {
+  --ink: #2e2410; --ink-soft: #5e4c28; --seal: #6b4a12;
+  background:
+    repeating-linear-gradient(0deg, rgba(120, 90, 30, 0.10) 0 3px, transparent 3px 7px, rgba(255, 245, 210, 0.18) 7px 9px, transparent 9px 17px),
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(110, 80, 25, 0.12) 23px 27px),
+    repeating-linear-gradient(90deg, rgba(120, 90, 30, 0.05) 0 2px, transparent 2px 31px),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(110, 80, 25, 0.28)),
+    #e6d39a;
+}
+.paper-papyrus .seal { background: radial-gradient(circle at 35% 30%, #c08a2e, #6b4a12 60%, #3a2706); }
+.paper-sea {
+  --ink: #0d3440; --ink-soft: #3c6670; --seal: #0f5c6e;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 0.75), transparent 55%),
+    radial-gradient(ellipse 120% 40% at 50% 110%, rgba(40, 140, 160, 0.35), transparent 70%),
+    radial-gradient(ellipse 80% 25% at 30% 100%, rgba(40, 140, 160, 0.25), transparent 70%),
+    #d8eef0;
+}
+.paper-sea .seal { background: radial-gradient(circle at 35% 30%, #3aa3b5, #0f5c6e 60%, #06303a); }
+.paper-forest {
+  --ink: #23301a; --ink-soft: #55643f; --seal: #4a5e2a;
+  background:
+    radial-gradient(ellipse at 85% 10%, rgba(255, 255, 240, 0.6), transparent 50%),
+    radial-gradient(ellipse at 10% 95%, rgba(90, 110, 50, 0.25), transparent 55%),
+    #e4e8cf;
+}
+.paper-forest .seal { background: radial-gradient(circle at 35% 30%, #879d4e, #4a5e2a 60%, #26330f); }
+.paper-ember {
+  --ink: #2a1607; --ink-soft: #5c3a1c; --seal: #8e1f1f;
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(150, 70, 15, 0.45) 72%, rgba(40, 15, 2, 0.9) 100%),
+    radial-gradient(ellipse at 30% 25%, rgba(255, 245, 220, 0.6), transparent 50%),
+    #ecd3a3;
+}
+.paper-ember .paper-inner { padding-left: clamp(32px, 7vw, 70px); padding-right: clamp(32px, 7vw, 70px); }
+
+@media (hover: hover) {
+  .seg button:not([aria-pressed="true"]):hover { background: #f6efdf; }
+}
+
+/* Điện thoại: tờ thư dính ở trên cùng, form cuộn bên dưới để vừa gõ vừa xem */
+@media (max-width: 820px) {
+  .letter-layout .result-col {
+    order: -1;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin: 0 -20px;
+    padding: 10px 20px 6px;
+    max-height: 50vh;
+    overflow-y: auto;
+    background: var(--bg);
+    box-shadow: 0 10px 18px rgba(3, 12, 26, 0.55);
+  }
+  .letter-layout .result-col .actions { margin-top: 10px; }
+  #letter-form input, #letter-form textarea, #letter-form select,
+  #reply-form input, #reply-form textarea, #reply-form select { scroll-margin-top: 54vh; }
+}
+
+/* Trang viết câu trả lời */
+.reply-intro { margin: 0; color: var(--muted, #5b6470); font-size: .95rem; }
+.reply-question-unused {
+  margin: 0; padding: 12px 16px; border-left: 3px solid var(--accent);
+  background: #f6efdf; border-radius: 6px; font-style: italic; line-height: 1.5;
+}
+.reply-question:empty { display: none; }
+.paper .l-q-label { margin: 0 0 4px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; opacity: .6; font-family: inherit; }
+
+/* ---------- Trang trí tờ thư ---------- */
+.paper .deco { position: absolute; pointer-events: none; line-height: 0; }
+.paper .paper-inner { position: relative; z-index: 1; }
+.l-corner { width: 64px; height: 64px; opacity: 0.55; }
+.l-corner.tl { top: 10px; left: 10px; }
+.l-corner.tr { top: 10px; right: 10px; transform: scaleX(-1); }
+.l-corner.bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.kind-card .l-corner { width: 44px; height: 44px; opacity: 0.6; }
+.kind-card .l-corner.tl { top: 28px; left: 28px; }
+.kind-card .l-corner.tr { top: 28px; right: 28px; }
+.kind-card .l-corner.bl { bottom: 28px; left: 28px; }
+
+
+.l-divider { position: relative !important; width: min(220px, 70%); height: 22px; margin: 4px auto 16px; opacity: 0.6; }
+.kind-card .l-divider { margin: 2px auto 10px; width: min(170px, 60%); height: 18px; }
+
+@media (max-width: 480px) {
+  .l-corner { width: 44px; height: 44px; }
+  .kind-card .l-corner { width: 30px; height: 30px; }
+}
